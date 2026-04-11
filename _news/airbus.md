@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Joined Airbus Defence and Space as a Machine Learning Engineer.
+Joined Airbus Defence and Space.

@@ -1,0 +1,17 @@
+- file: rosette.jpeg
+  subject: Rosette Nebula (NGC 2237)
+  telescope: Seestar S50
+  frames: 3239
+  exposure_seconds: 10
+
+- file: horsehead_flame_nebula.jpeg
+  subject: Horsehead & Flame Nebula (IC 434 / NGC 2024)
+  telescope: Seestar S50
+  frames: 4122
+  exposure_seconds: 10
+
+- file: M33_triangle_galaxy.jpeg
+  subject: Triangulum Galaxy (M33)
+  telescope: Seestar S50
+  frames: 1564
+  exposure_seconds: 10
