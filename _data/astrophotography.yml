@@ -21,3 +21,9 @@
   telescope: Seestar S50
   frames: 1564
   exposure_seconds: 10
+
+- file: ngc_7000.jpg
+  subject: North America Nebula (NGC 7000)
+  telescope: Seestar S50
+  frames: 2463
+  exposure_seconds: 10
