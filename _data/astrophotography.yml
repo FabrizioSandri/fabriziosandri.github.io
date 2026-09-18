@@ -27,3 +27,9 @@
   telescope: Seestar S50
   frames: 2463
   exposure_seconds: 10
+
+- file: ngc_281.jpg
+  subject: Pacman Nebula (NGC 281)
+  telescope: Seestar S50
+  frames: 3529
+  exposure_seconds: 10
