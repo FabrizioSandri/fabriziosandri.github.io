@@ -9,17 +9,17 @@ nav_order: 4
 
 <style>
   .astro-grid {
-    columns: 3 260px;
-    column-gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
   }
 
   @media (max-width: 560px) {
-    .astro-grid { columns: 1; }
+    .astro-grid { grid-template-columns: 1fr; }
   }
 
   .astro-item {
-    break-inside: avoid;
-    margin-bottom: 1rem;
+    min-width: 0;
   }
 
   .astro-card {
@@ -196,7 +196,7 @@ nav_order: 4
       {% assign total_hours_img = total_seconds | divided_by: 3600.0 %}
       {% assign subject = photo.subject | default: image.name %}
 
-      <div class="astro-item">
+      <div class="astro-item"{% if photo.order != nil %} data-order="{{ photo.order }}"{% endif %}>
         <div
           class="astro-card"
           role="button"
@@ -252,6 +252,7 @@ nav_order: 4
 
 <script>
 (function () {
+  const gallery    = document.getElementById('astro-gallery');
   const modal      = document.getElementById('astro-modal');
   const img        = document.getElementById('astro-modal-img');
   const closeBtn   = document.getElementById('astro-modal-close');
@@ -259,6 +260,14 @@ nav_order: 4
   const scopeEl    = document.getElementById('astro-modal-scope');
   const framesEl   = document.getElementById('astro-modal-frames');
   const timeEl     = document.getElementById('astro-modal-time');
+
+  Array.from(gallery.children)
+    .sort((a, b) => {
+      const aOrder = a.hasAttribute('data-order') ? Number(a.dataset.order) : Infinity;
+      const bOrder = b.hasAttribute('data-order') ? Number(b.dataset.order) : Infinity;
+      return aOrder - bOrder;
+    })
+    .forEach(item => gallery.appendChild(item));
 
   function openModal(card) {
     const d = card.dataset;
@@ -281,12 +290,12 @@ nav_order: 4
     document.body.style.overflow = '';
   }
 
-  document.getElementById('astro-gallery').addEventListener('click', e => {
+  gallery.addEventListener('click', e => {
     const card = e.target.closest('.astro-card');
     if (card) openModal(card);
   });
 
-  document.getElementById('astro-gallery').addEventListener('keydown', e => {
+  gallery.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       const card = e.target.closest('.astro-card');
       if (card) { e.preventDefault(); openModal(card); }

@@ -3,6 +3,14 @@
   telescope: Seestar S50
   frames: 3239
   exposure_seconds: 10
+  order: 1
+
+- file: ic1805.jpeg
+  subject: IC 1805 (Heart Nebula)
+  telescope: Seestar S50
+  frames: 3364
+  exposure_seconds: 10
+  order: 2
 
 - file: M51_whirlpool_galaxy.jpg
   subject: Whirlpool Galaxy (M51)
